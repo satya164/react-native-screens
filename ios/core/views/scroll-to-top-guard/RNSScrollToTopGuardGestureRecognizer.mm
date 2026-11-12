@@ -8,6 +8,8 @@
 - (instancetype)init
 {
   if (self = [super initWithTarget:self action:nil]) {
+    // Begin on touch down, so the blocked gesture recognizers fail before they can recognize.
+    self.minimumPressDuration = 0;
     self.cancelsTouchesInView = NO;
     self.delegate = self;
   }
@@ -19,7 +21,9 @@
 - (BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer
     shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)otherGestureRecognizer
 {
-  return YES;
+  // iOS 27.2 doesn't let the recognizer responsible for scroll to top wait for us to
+  // fail, so we also don't allow the blocked gesture recognizers to recognize along with us.
+  return ![self gestureRecognizer:gestureRecognizer shouldBeRequiredToFailByGestureRecognizer:otherGestureRecognizer];
 }
 
 - (BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer

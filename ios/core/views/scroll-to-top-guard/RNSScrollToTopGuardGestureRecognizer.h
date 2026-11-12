@@ -10,7 +10,7 @@ NS_ASSUME_NONNULL_BEGIN
  * iOS 27+). Otherwise, tapping such a view results in a scroll to top action even if there is a
  * pressable inside it.
  */
-@interface RNSScrollToTopGuardGestureRecognizer : UITapGestureRecognizer <UIGestureRecognizerDelegate>
+@interface RNSScrollToTopGuardGestureRecognizer : UILongPressGestureRecognizer <UIGestureRecognizerDelegate>
 
 /**
  * Returns YES on OS versions / device idioms where the system scroll-to-top-on-header interaction
